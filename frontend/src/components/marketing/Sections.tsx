@@ -6,7 +6,7 @@ import { Arrow, ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { TileSurface } from "@/components/tiles/TileSurface";
 import { FINISHES, GROUTS, type PatternId } from "@/components/tiles/patterns";
-import { FREE_PLAN, PACKS, ROOM_TYPES, SIGNUP_BONUS_CREDITS, percentOff, validityLabel } from "@/lib/catalog";
+import { PACKS, ROOM_TYPES, SIGNUP_BONUS_CREDITS, percentOff, validityLabel } from "@/lib/catalog";
 import { cn, formatNumber, formatPaise } from "@/lib/format";
 import { SoldOutPlan } from "./SoldOutPlan";
 import { PricingCheckoutLink } from "@/features/billing/PricingCheckout";
@@ -180,7 +180,7 @@ export function Spaces() {
 }
 
 /* ---------------------------------------------------------------- Pricing */
-export function Pricing({ paidOnly = false }: { paidOnly?: boolean }) {
+export function Pricing() {
   return (
     <section id="pricing" className="scroll-mt-24 border-y border-ink/[0.07] bg-ivory-50 py-28 sm:py-36">
       <div className="container">
@@ -192,28 +192,7 @@ export function Pricing({ paidOnly = false }: { paidOnly?: boolean }) {
           sub="Limited-time offer. Save up to 20% on image packs."
         />
 
-        <div className={cn("mx-auto mt-16 grid gap-5 sm:grid-cols-2", paidOnly ? "max-w-6xl lg:grid-cols-4" : "max-w-[1350px] lg:grid-cols-3 xl:grid-cols-5")}>
-          {!paidOnly && <Reveal>
-            <div className="card relative flex h-full flex-col rounded-3xl p-6">
-              <span className="absolute -top-3 left-8 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-semibold text-white">Limited time</span>
-              <p className="font-display text-[28px]">Free</p>
-              <p className="mt-1 text-[14px] text-stone-500">Try every layout, no card needed.</p>
-              <p className="mt-8 flex items-baseline gap-2">
-                <span className="display text-[52px]">₹0</span>
-              </p>
-              <p className="text-[13px] text-stone-500">One free plan per account</p>
-              <ul className="mt-8 space-y-3 text-[14px] text-ink/80">
-                <li className="flex gap-3"><Icon name="check" className="h-5 w-5 text-bronze" />{FREE_PLAN.credits} renders</li>
-                <li className="flex gap-3"><Icon name="check" className="h-5 w-5 text-bronze" />All 13 layouts</li>
-                <li className="flex gap-3"><Icon name="check" className="h-5 w-5 text-bronze" />Example tiles &amp; rooms included</li>
-              </ul>
-              <div className="mt-auto pt-10">
-                <ButtonLink href="/signup" variant="primary" className="group w-full">
-                  Start free <Arrow />
-                </ButtonLink>
-              </div>
-            </div>
-          </Reveal>}
+        <div className="mx-auto mt-16 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PACKS.map((p, i) => {
             const total = p.credits + p.bonus_credits;
             return (

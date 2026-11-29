@@ -14,7 +14,7 @@ export function MarketingPage({ paidOnly = false }: { paidOnly?: boolean }) {
         <Features />
         <HowItWorks />
         <Spaces />
-        <PricingCheckout landing={paidOnly}><Pricing paidOnly={paidOnly} /></PricingCheckout>
+        <PricingCheckout landing={paidOnly}><Pricing /></PricingCheckout>
         <FAQ paidOnly={paidOnly} />
         <CTA paidOnly={paidOnly} />
       </main>
