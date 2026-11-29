@@ -16,7 +16,7 @@ export const PREMIUM_OFFER = {
   price_paise: 2499900,
   list_price_paise: 3124900,
   validity_months: 12,
-  contact: "mailto:connect@trinogenz.com?subject=MyTilesTrial%20Premium%20next%20slot",
+  contact: "mailto:sales@trinogenz.com?subject=MyTilesTrial%20Premium%20next%20slot",
 };
 
 export function validityLabel(months: number): string {

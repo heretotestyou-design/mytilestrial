@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/format";
+import { createClient } from "@/lib/supabase/client";
 
 const LINKS = [
   { href: "#features", label: "Features" },
@@ -16,6 +17,15 @@ const LINKS = [
 export function Navbar({ paidOnly = false }: { paidOnly?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    if (!paidOnly) return;
+    const { data: { subscription } } = createClient().auth.onAuthStateChange((_event, session) => {
+      setSignedIn(Boolean(session));
+    });
+    return () => subscription.unsubscribe();
+  }, [paidOnly]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -50,6 +60,12 @@ export function Navbar({ paidOnly = false }: { paidOnly?: boolean }) {
             Start free
           </ButtonLink>
         </div>}
+
+        {paidOnly && signedIn && (
+          <ButtonLink href="/dashboard" variant="bronze" size="sm" className="ml-auto mr-2 md:ml-0 md:mr-0">
+            Dashboard
+          </ButtonLink>
+        )}
 
         <button
           className="grid h-10 w-10 place-items-center rounded-full text-ivory md:hidden"

@@ -21,6 +21,7 @@ type RazorpayOptions = {
   description?: string;
   prefill?: { email?: string; name?: string; contact?: string };
   readonly?: { email?: boolean; contact?: boolean };
+  hidden?: { contact?: boolean };
   notes?: Record<string, string>;
   theme?: { color?: string };
   retry?: { enabled: boolean; max_count?: number };
@@ -67,12 +68,13 @@ export type RazorpayOutcome =
 
 /** Opens Checkout and hands failed attempts back to the billing page for retry. */
 export async function openRazorpay(
-  options: Omit<RazorpayOptions, "handler" | "modal">,
+  options: Omit<RazorpayOptions, "handler" | "modal" | "hidden">,
 ): Promise<RazorpayOutcome> {
   const Razorpay = await loadRazorpay();
   return new Promise((resolve) => {
     const rzp = new Razorpay({
       ...options,
+      hidden: { contact: true },
       retry: { enabled: false },
       modal: { confirm_close: true, escape: false, ondismiss: () => resolve({ kind: "dismissed" }) },
       handler: (response) => resolve({ kind: "paid", response }),
